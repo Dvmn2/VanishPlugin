@@ -1,8 +1,31 @@
 name: VanishPlugin
+description: Lets administrators disappear completely for visible players.
 version: '${version}'
 
 main: net.dvmn2.vanishplugin.VanishPlugin
-api-version: '1.21.11'
+api-version: '1.21'
 load: POSTWORLD
 
 authors: [ DVMN2 ]
+
+permissions:
+  vanish.use:
+    description: Switch your own vanish mode and list vanished players
+    default: op
+  vanish.others:
+    description: Change vanish mode and pickup of other players
+    default: op
+  vanish.pickup:
+    description: Toggle your own item, arrow and experience pickup
+    default: op
+  vanish.reload:
+    description: Use /vanish reload
+    default: op
+  vanish.admin:
+    description: All vanish permissions
+    default: op
+    children:
+      vanish.use: true
+      vanish.others: true
+      vanish.pickup: true
+      vanish.reload: true

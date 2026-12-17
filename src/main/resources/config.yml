@@ -1,0 +1,54 @@
+settings:
+  # Plugin message language: "ru", "en" or "auto".
+  # "auto" uses the player's client locale; the console always gets English.
+  language: auto
+
+  # Show visible players the vanilla "left the game" / "joined the game" message
+  # when somebody switches to vanished / visible mode. Default: true.
+  fake-messages-enabled: true
+
+  # Remind vanished players of their mode above the hotbar. Default: true.
+  indicator-enabled: true
+
+  # While somebody is vanished, visible players receive no "[Admin: ...]" command broadcasts,
+  # because those would reveal vanished administrators. Default: true.
+  mute-command-feedback: true
+
+  # Lets vanished players write to visible players with /me, /say, /teammsg (/tm) and
+  # /msg (/tell, /w). Such messages show the name of the vanished player. Default: false.
+  vanished-chat-commands-enabled: false
+
+  # Commands (without "/") that answer "No player was found" to a visible player
+  # when any argument is the name of a vanished player.
+  # /msg, /tell and /w are always guarded and need not be listed.
+  guarded-commands:
+    - advancement
+    - attribute
+    - clear
+    - damage
+    - data
+    - effect
+    - enchant
+    - execute
+    - experience
+    - gamemode
+    - give
+    - item
+    - kick
+    - kill
+    - loot
+    - particle
+    - playsound
+    - recipe
+    - ride
+    - rotate
+    - spawnpoint
+    - spectate
+    - stopsound
+    - tag
+    - team
+    - teleport
+    - tellraw
+    - title
+    - tp
+    - xp
