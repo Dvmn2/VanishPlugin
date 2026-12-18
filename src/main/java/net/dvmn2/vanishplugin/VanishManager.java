@@ -4,12 +4,12 @@ import net.dvmn2.vanishplugin.storage.PlayerState;
 import net.dvmn2.vanishplugin.storage.PlayerStateStore;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.permissions.PermissionAttachment;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
@@ -27,7 +27,6 @@ public final class VanishManager {
     /** Result of a mode change. */
     public enum Change { CHANGED, UNCHANGED }
 
-    private static final long INDICATOR_PERIOD_TICKS = 40L;
     /** Mobs further away than this cannot be chasing the player. */
     private static final double FORGET_RADIUS_BLOCKS = 64.0;
     private static final String FEEDBACK_PERMISSION = "minecraft.admin.command_feedback";
@@ -38,8 +37,6 @@ public final class VanishManager {
     private final Supplier<VanishSettings> settings;
     private final Map<UUID, PlayerState> states = new HashMap<>();
     private final Map<UUID, PermissionAttachment> guards = new HashMap<>();
-
-    private @Nullable BukkitTask indicatorTask;
 
     public VanishManager(JavaPlugin plugin, PlayerStateStore store, Supplier<VanishSettings> settings) {
         this.plugin = plugin;
@@ -54,16 +51,14 @@ public final class VanishManager {
                 applyTraits(player, true);
             }
             refreshVisibility(player);
+            if (isVanished(player)) {
+                markInTab(player, true);
+            }
         }
         updateGuards(null);
-        indicatorTask = plugin.getServer().getScheduler()
-                .runTaskTimer(plugin, this::showIndicator, INDICATOR_PERIOD_TICKS, INDICATOR_PERIOD_TICKS);
     }
 
     public void shutdown() {
-        if (indicatorTask != null) {
-            indicatorTask.cancel();
-        }
         store.save(states);
         // On server stop players must stay hidden until they are disconnected.
         if (plugin.getServer().isStopping()) {
@@ -72,6 +67,7 @@ public final class VanishManager {
         for (Player target : plugin.getServer().getOnlinePlayers()) {
             if (isVanished(target)) {
                 applyTraits(target, false);
+                markInTab(target, false);
                 for (Player viewer : plugin.getServer().getOnlinePlayers()) {
                     viewer.showPlayer(plugin, target);
                 }
@@ -106,7 +102,14 @@ public final class VanishManager {
         }
         update(player, state(player).withVanished(vanished));
         applyTraits(player, vanished);
+        // The name is restored before visible players get the entry and marked only after they lose it.
+        if (!vanished) {
+            markInTab(player, false);
+        }
         refreshVisibility(player);
+        if (vanished) {
+            markInTab(player, true);
+        }
         if (vanished) {
             forgetTarget(player);
         }
@@ -126,6 +129,9 @@ public final class VanishManager {
             applyTraits(player, true);
         }
         refreshVisibility(player);
+        if (isVanished(player)) {
+            markInTab(player, true);
+        }
         updateGuards(null);
     }
 
@@ -167,6 +173,13 @@ public final class VanishManager {
         player.setSleepingIgnored(vanished);
         player.setAffectsSpawning(!vanished);
         player.setCollidable(!vanished);
+    }
+
+    /** Only vanished viewers have the tab entry of a vanished player, so the mark is seen by them alone. */
+    private static void markInTab(Player player, boolean vanished) {
+        player.playerListName(vanished
+                ? Component.text(player.getName(), NamedTextColor.GRAY, TextDecoration.ITALIC)
+                : null);
     }
 
     private static void forgetTarget(Player player) {
@@ -216,15 +229,6 @@ public final class VanishManager {
             attachment.setPermission(permission, false);
         } else {
             attachment.unsetPermission(permission);
-        }
-    }
-
-    private void showIndicator() {
-        if (!settings.get().indicatorEnabled()) {
-            return;
-        }
-        for (Player player : vanishedPlayers()) {
-            player.sendActionBar(Lang.get(Lang.Key.INDICATOR, player));
         }
     }
 }

@@ -18,7 +18,7 @@ Paper plugin that lets administrators disappear completely for visible players.
 | Class | Responsibility |
 |---|---|
 | `VanishPlugin` | composition root: wiring, enable/disable order |
-| `VanishManager` | vanish state, visibility, player traits, permission guards, indicator |
+| `VanishManager` | vanish state, visibility, player traits, permission guards, tab list mark |
 | `VanishSettings` | config snapshot |
 | `Lang`, `Permissions` | messages and permission names |
 | `command.VanishCommand` | `/vanish` tree |

@@ -31,7 +31,6 @@ public final class Lang {
         PICKUP_OFF_OTHER,
         LIST,
         LIST_EMPTY,
-        INDICATOR,
         CHAT_BLOCKED
     }
 
@@ -93,9 +92,6 @@ public final class Lang {
         put(Key.LIST_EMPTY,
                 "<gray>Невидимых игроков в сети нет.",
                 "<gray>No vanished players online.");
-        put(Key.INDICATOR,
-                "<gray>Вы в невидимом режиме",
-                "<gray>You are vanished");
         put(Key.CHAT_BLOCKED,
                 "<red>В невидимом режиме эта команда выдала бы вас.",
                 "<red>This command would reveal you while vanished.");

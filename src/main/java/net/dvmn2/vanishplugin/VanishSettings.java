@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 public record VanishSettings(
         String language,
         boolean fakeMessagesEnabled,
-        boolean indicatorEnabled,
         boolean muteCommandFeedback,
         boolean vanishedChatCommandsEnabled,
         Set<String> guardedCommands
@@ -31,7 +30,6 @@ public record VanishSettings(
         return new VanishSettings(
                 language,
                 config.getBoolean(ROOT + "fake-messages-enabled", true),
-                config.getBoolean(ROOT + "indicator-enabled", true),
                 config.getBoolean(ROOT + "mute-command-feedback", true),
                 config.getBoolean(ROOT + "vanished-chat-commands-enabled", false),
                 commands.stream()

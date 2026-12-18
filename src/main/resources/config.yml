@@ -7,9 +7,6 @@ settings:
   # when somebody switches to vanished / visible mode. Default: true.
   fake-messages-enabled: true
 
-  # Remind vanished players of their mode above the hotbar. Default: true.
-  indicator-enabled: true
-
   # While somebody is vanished, visible players receive no "[Admin: ...]" command broadcasts,
   # because those would reveal vanished administrators. Default: true.
   mute-command-feedback: true

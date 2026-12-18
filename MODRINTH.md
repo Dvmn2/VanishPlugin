@@ -5,6 +5,7 @@ everybody; visible players see only visible ones.
 
 ## Features
 
+- Vanished players see everybody in the tab list, with vanished names in gray italics.
 - Hidden from the world, the player list, the server list and the online count.
 - No join, quit, death or advancement messages.
 - Mobs, pressure plates and sculk sensors ignore vanished players.
@@ -49,7 +50,6 @@ File: `plugins/VanishPlugin/config.yml`
 |---|---|---|---|---|
 | `settings.language` | string | `auto` | `ru`, `en`, `auto` | Message language |
 | `settings.fake-messages-enabled` | boolean | `true` | `true`, `false` | Fake leave/join message on mode change |
-| `settings.indicator-enabled` | boolean | `true` | `true`, `false` | Reminder above the hotbar |
 | `settings.mute-command-feedback` | boolean | `true` | `true`, `false` | No command broadcasts to visible players |
 | `settings.vanished-chat-commands-enabled` | boolean | `false` | `true`, `false` | Let vanished players use `/me`, `/say`, `/teammsg`, `/msg` towards visible players |
 | `settings.guarded-commands` | list | see file | command names | Commands that cannot find vanished players |
